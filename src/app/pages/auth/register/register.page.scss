@@ -1,0 +1,151 @@
+ion-content {
+  --background: #0F172A;
+}
+
+.login-container {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mini-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.logo-icon-small {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366F1, #A855F7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon-small span {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.logo-text-small {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.welcome-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+}
+
+.welcome-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  color: #94A3B8;
+  margin: 0;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-item {
+  --background: #1E293B;
+  --color: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --border-color: transparent;
+  margin-bottom: 4px;
+}
+
+.input-item.ion-touched.ion-invalid {
+  --border-color: #EF4444;
+  --border-width: 1px;
+}
+
+.error-message {
+  color: #EF4444;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  padding-left: 8px;
+  margin-top: 4px;
+}
+
+.btn-submit {
+  margin-top: 12px;
+  height: 52px;
+  --border-radius: 26px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  --background: linear-gradient(135deg, #6366F1, #A855F7);
+  --box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #475569;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #334155;
+}
+
+.divider:not(:empty)::before {
+  margin-right: .5em;
+}
+
+.divider:not(:empty)::after {
+  margin-left: .5em;
+}
+
+.signup-link-section {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #94A3B8;
+}
+
+.signup-link {
+  color: #6366F1;
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 4px;
+}

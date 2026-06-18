@@ -1,0 +1,122 @@
+<ion-header>
+  <ion-toolbar style="--background: #0F172A; --color: #F1F5F9;">
+    <ion-title style="font-weight: 700; font-size: 22px;">Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="--background: #0F172A;">
+  <div style="padding: 24px 16px;">
+
+    <!-- Hero Avatar -->
+    <div style="text-align: center; margin-bottom: 28px;">
+      <div style="position: relative; display: inline-block; width: 88px; height: 88px;">
+        <img *ngIf="avatarUrl" [src]="avatarUrl"
+             style="width: 88px; height: 88px; border-radius: 50%; object-fit: cover;"
+             alt="Avatar do usuário"/>
+        <div *ngIf="!avatarUrl"
+             style="width: 88px; height: 88px; border-radius: 50%;
+                    background: linear-gradient(135deg, #6366F1, #A855F7);
+                    display: flex; align-items: center; justify-content: center;
+                    font-size: 36px; font-weight: 800; color: #fff; margin: 0 auto;">
+          {{ getIniciais() }}
+        </div>
+        
+        <!-- Icone de camera sobreposto -->
+        <div (click)="tirarFoto()"
+             style="position: absolute; bottom: 0; right: 0;
+                    width: 28px; height: 28px; border-radius: 50%;
+                    background: #1E293B; border: 2px solid #6366F1;
+                    display: flex; align-items: center; justify-content: center;
+                    cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);"
+             role="button"
+             aria-label="Alterar foto de perfil">
+          <ion-icon name="camera-outline" style="color: #6366F1; font-size: 16px;"></ion-icon>
+        </div>
+      </div>
+
+      <h2 style="color: #F1F5F9; font-weight: 700; font-size: 20px; margin: 12px 0 4px;">
+        {{ usuario.nome }}
+      </h2>
+      <p style="color: #94A3B8; font-size: 14px; margin: 0 0 4px;">{{ usuario.email }}</p>
+      <p style="color: #94A3B8; font-size: 12px; margin: 0;">
+        Membro desde {{ usuario.criado_em }}
+      </p>
+    </div>
+
+    <!-- Stats Cards -->
+    <ion-grid style="padding: 0; margin-bottom: 24px;">
+      <ion-row>
+        <ion-col size="4">
+          <div style="background: #1E293B; border-radius: 12px; padding: 14px 8px; text-align: center;">
+            <div style="color: #6366F1; font-weight: 700; font-size: 22px;">{{ stats.treinos }}</div>
+            <div style="color: #94A3B8; font-size: 11px; margin-top: 4px;">Treinos</div>
+          </div>
+        </ion-col>
+        <ion-col size="4">
+          <div style="background: #1E293B; border-radius: 12px; padding: 14px 8px; text-align: center;">
+            <div style="color: #6366F1; font-weight: 700; font-size: 22px;">{{ stats.horas }}</div>
+            <div style="color: #94A3B8; font-size: 11px; margin-top: 4px;">Horas</div>
+          </div>
+        </ion-col>
+        <ion-col size="4">
+          <div style="background: #1E293B; border-radius: 12px; padding: 14px 8px; text-align: center;">
+            <div style="color: #6366F1; font-weight: 700; font-size: 22px;">{{ stats.metas }}</div>
+            <div style="color: #94A3B8; font-size: 11px; margin-top: 4px;">Metas</div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- Edição inline -->
+    <div *ngIf="!editing" class="altrix-menu">
+      <button class="altrix-menu__item" (click)="toggleEdit()">
+        <span class="altrix-menu__icon altrix-menu__icon--accent"><ion-icon name="create-outline"></ion-icon></span>
+        <span class="altrix-menu__label">Editar perfil</span>
+        <ion-icon name="chevron-forward-outline" class="altrix-menu__chevron"></ion-icon>
+      </button>
+
+      <button class="altrix-menu__item" (click)="alterarSenha()">
+        <span class="altrix-menu__icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+        <span class="altrix-menu__label">Alterar senha</span>
+        <ion-icon name="chevron-forward-outline" class="altrix-menu__chevron"></ion-icon>
+      </button>
+
+      <button class="altrix-menu__item" (click)="sobre()">
+        <span class="altrix-menu__icon"><ion-icon name="information-circle-outline"></ion-icon></span>
+        <span class="altrix-menu__label">Sobre o ALTRIX</span>
+        <ion-icon name="chevron-forward-outline" class="altrix-menu__chevron"></ion-icon>
+      </button>
+
+      <button class="altrix-menu__item altrix-menu__item--danger" (click)="sair()">
+        <span class="altrix-menu__icon altrix-menu__icon--danger"><ion-icon name="log-out-outline"></ion-icon></span>
+        <span class="altrix-menu__label">Sair</span>
+      </button>
+    </div>
+
+    <div *ngIf="editing" class="altrix-card">
+      <div class="altrix-card__header">
+        <div class="altrix-card__icon">
+          <ion-icon name="create-outline"></ion-icon>
+        </div>
+        <div>
+          <h3>Editar perfil</h3>
+          <p>Atualize seus dados pessoais</p>
+        </div>
+      </div>
+
+      <div class="altrix-field">
+        <ion-label>Nome</ion-label>
+        <ion-input [(ngModel)]="editNome" aria-label="Nome" class="altrix-input"></ion-input>
+      </div>
+      <div class="altrix-field">
+        <ion-label>E‑mail</ion-label>
+        <ion-input type="email" [(ngModel)]="editEmail" aria-label="E‑mail" class="altrix-input"></ion-input>
+      </div>
+
+      <div class="altrix-card__actions">
+        <ion-button expand="block" fill="clear" (click)="toggleEdit()" class="altrix-btn-secondary">Cancelar</ion-button>
+        <ion-button expand="block" (click)="salvarEdicao()" class="altrix-btn-primary">Salvar</ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

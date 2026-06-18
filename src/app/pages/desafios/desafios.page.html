@@ -1,0 +1,130 @@
+<ion-header>
+  <ion-toolbar style="--background: #0F172A; --color: #F1F5F9;">
+    <ion-title style="font-weight: 700; font-size: 22px;">
+      Desafios
+      <ion-badge *ngIf="ativos.length > 0" style="background: #6366F1; margin-left: 8px;">{{ ativos.length }}</ion-badge>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showForm = !showForm" aria-label="Novo desafio">
+        <ion-icon slot="icon-only" name="add-circle-outline" style="color: #6366F1; font-size: 28px;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="--background: #0F172A;">
+
+  <!-- Formulário novo desafio -->
+  <div *ngIf="showForm" class="altrix-card">
+    <div class="altrix-card__header">
+      <div class="altrix-card__icon">
+        <ion-icon name="trophy-outline"></ion-icon>
+      </div>
+      <div>
+        <h3>Novo desafio</h3>
+        <p>Lance-se e construa consistência dia após dia</p>
+      </div>
+    </div>
+
+    <div class="altrix-field">
+      <ion-label>Título *</ion-label>
+      <ion-input [(ngModel)]="novoTitulo" placeholder="Ex: 30 dias de corrida" class="altrix-input"></ion-input>
+    </div>
+
+    <div class="altrix-field">
+      <ion-label>Descrição</ion-label>
+      <ion-input [(ngModel)]="novaDescricao" placeholder="Opcional" class="altrix-input"></ion-input>
+    </div>
+
+    <div class="altrix-field altrix-range-field">
+      <ion-label>Duração</ion-label>
+      <div class="altrix-range-value">{{ novoDias }} <span>dias</span></div>
+      <ion-range [(ngModel)]="novoDias" min="7" max="90" step="1" snaps="true" aria-label="Duração do desafio em dias" style="--bar-background: #334155; --bar-background-active: linear-gradient(90deg, #6366F1, #A855F7); --knob-background: #A855F7; --knob-box-shadow: 0 2px 8px rgba(168,85,247,0.6); padding: 0;">
+        <ion-label slot="start" style="color: #475569; font-size: 12px;">7</ion-label>
+        <ion-label slot="end" style="color: #475569; font-size: 12px;">90</ion-label>
+      </ion-range>
+    </div>
+
+    <div class="altrix-card__actions">
+      <ion-button expand="block" fill="clear" (click)="showForm = false" class="altrix-btn-secondary">Cancelar</ion-button>
+      <ion-button expand="block" (click)="salvarNovoDesafio()" class="altrix-btn-primary">Criar desafio</ion-button>
+    </div>
+  </div>
+
+  <!-- Desafios ativos -->
+  <div style="padding: 12px;">
+    <div *ngIf="ativos.length === 0 && !showForm" style="text-align: center; padding: 60px 20px;">
+      <ion-icon name="trophy-outline" style="font-size: 64px; color: #334155;"></ion-icon>
+      <h3 style="color: #F1F5F9; margin-top: 16px;">Nenhum desafio ativo</h3>
+      <p style="color: #94A3B8; font-size: 14px; margin-bottom: 24px;">Lance um desafio e se supere dia após dia</p>
+      <ion-button (click)="showForm = true" style="--background: linear-gradient(135deg, #6366F1, #A855F7); --border-radius: 26px;">
+        + Novo desafio
+      </ion-button>
+    </div>
+
+    <div *ngFor="let d of ativos" class="desafio-card" [class.desafio-card--done]="(d.dias_completos || 0) >= d.dias_alvo">
+      <div class="desafio-card__top">
+        <!-- Circular progress SVG -->
+        <div class="desafio-card__ring">
+          <svg width="72" height="72" viewBox="0 0 72 72"
+               role="progressbar"
+               [attr.aria-valuenow]="porcentagem(d)"
+               aria-valuemin="0"
+               aria-valuemax="100"
+               [attr.aria-label]="d.titulo + ': ' + porcentagem(d) + '%'">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="#334155" stroke-width="6"/>
+            <circle cx="36" cy="36" r="30" fill="none"
+                    stroke="url(#grad)"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    [attr.stroke-dasharray]="circumference"
+                    [attr.stroke-dashoffset]="strokeDashoffset(d)"
+                    transform="rotate(-90 36 36)"
+                    style="transition: stroke-dashoffset 0.5s ease;"/>
+            <defs>
+              <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6366F1"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+            </defs>
+            <text x="36" y="41" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">{{ porcentagem(d) }}%</text>
+          </svg>
+        </div>
+
+        <div class="desafio-card__info">
+          <h3>{{ d.titulo }}</h3>
+          <p *ngIf="d.descricao">{{ d.descricao }}</p>
+          <span class="altrix-pill" [class.altrix-pill--done]="(d.dias_completos || 0) >= d.dias_alvo">
+            {{ (d.dias_completos || 0) >= d.dias_alvo ? '✓ Completo' : (d.dias_completos || 0) + ' de ' + d.dias_alvo + ' dias' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="desafio-card__actions">
+        <ion-button size="small" (click)="registrarDia(d)"
+                    [disabled]="(d.dias_completos || 0) >= d.dias_alvo"
+                    class="altrix-btn-primary" style="height: 36px; font-size: 12px; flex: 1.4;">
+          ✓ Registrar dia
+        </ion-button>
+        <ion-button size="small" color="danger" fill="outline" (click)="encerrar(d)" style="--border-radius: 10px; font-size: 12px; flex: 1; height: 36px;">
+          Encerrar
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Encerrados -->
+    <ion-accordion-group *ngIf="encerrados.length > 0" style="margin-top: 16px;">
+      <ion-accordion value="encerrados">
+        <ion-item slot="header" style="--background: #1E293B; --color: #94A3B8; --border-radius: 12px;">
+          <ion-label style="font-weight: 600;">Encerrados ({{ encerrados.length }})</ion-label>
+        </ion-item>
+        <div slot="content">
+          <div *ngFor="let d of encerrados" class="desafio-card" style="opacity: 0.5;">
+            <h3 style="color: #F1F5F9; font-size: 15px; font-weight: 600;">{{ d.titulo }}</h3>
+            <p style="color: #94A3B8; font-size: 13px;">{{ d.dias_completos || 0 }} de {{ d.dias_alvo }} dias</p>
+          </div>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div>
+</ion-content>

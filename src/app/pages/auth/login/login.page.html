@@ -1,0 +1,78 @@
+<ion-content [fullscreen]="true">
+  <div class="login-container">
+    
+    <!-- Top Small Logo -->
+    <div class="header-section">
+      <div class="mini-logo" aria-hidden="true">
+        <div class="logo-icon-small"><span>A</span></div>
+        <h2 class="logo-text-small">ALTRIX</h2>
+      </div>
+      <h1 class="welcome-title">Bem-vindo de volta</h1>
+      <p class="welcome-subtitle">Entre na sua conta</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form-section" novalidate>
+      
+      <!-- Email Input -->
+      <div>
+        <ion-item class="input-item" lines="none">
+          <ion-icon name="mail-outline" slot="start" style="color: #6366F1;"></ion-icon>
+          <ion-input type="email" 
+                     formControlName="email" 
+                     placeholder="E-mail" 
+                     aria-label="Digite seu endereço de e-mail" 
+                     required>
+          </ion-input>
+        </ion-item>
+        <div *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid" class="error-message" role="alert">
+          <span *ngIf="loginForm.get('email')?.errors?.['required']">E-mail é obrigatório.</span>
+          <span *ngIf="loginForm.get('email')?.errors?.['email']">Digite um e-mail válido.</span>
+        </div>
+      </div>
+
+      <!-- Password Input -->
+      <div>
+        <ion-item class="input-item" lines="none">
+          <ion-icon name="lock-closed-outline" slot="start" style="color: #6366F1;"></ion-icon>
+          <ion-input [type]="showPassword ? 'text' : 'password'" 
+                     formControlName="senha" 
+                     placeholder="Senha" 
+                     aria-label="Digite sua senha" 
+                     required>
+          </ion-input>
+          <ion-button fill="clear" slot="end" (click)="togglePassword()" [ariaLabel]="showPassword ? 'Ocultar senha' : 'Mostrar senha'" style="--color: #94A3B8;">
+            <ion-icon slot="icon-only" [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+        <div *ngIf="loginForm.get('senha')?.touched && loginForm.get('senha')?.invalid" class="error-message" role="alert">
+          <span *ngIf="loginForm.get('senha')?.errors?.['required']">Senha é obrigatória.</span>
+          <span *ngIf="loginForm.get('senha')?.errors?.['minlength']">A senha deve ter pelo menos 6 caracteres.</span>
+        </div>
+      </div>
+
+      <!-- Forgot Password -->
+      <button type="button" (click)="irParaRedefinirSenha()" class="forgot-password-link" aria-label="Redefinir senha, esqueci minha senha">
+        Esqueci minha senha
+      </button>
+
+      <!-- Submit -->
+      <ion-button expand="block" class="btn-submit" (click)="onSubmit()" aria-label="Entrar na conta">
+        Entrar
+      </ion-button>
+
+    </form>
+
+    <!-- Divider -->
+    <div class="divider" aria-hidden="true">ou</div>
+
+    <!-- Sign Up Link -->
+    <div class="signup-link-section">
+      Não tem conta?
+      <button (click)="irParaCadastro()" class="signup-link" aria-label="Não tem conta? Cadastre-se agora">
+        Cadastre-se
+      </button>
+    </div>
+
+  </div>
+</ion-content>

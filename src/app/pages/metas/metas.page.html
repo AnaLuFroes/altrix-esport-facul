@@ -1,0 +1,118 @@
+<ion-header>
+  <ion-toolbar style="--background: #0F172A; --color: #F1F5F9;">
+    <ion-title style="font-weight: 700; font-size: 22px;">Minhas Metas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showForm = !showForm" aria-label="Adicionar meta">
+        <ion-icon slot="icon-only" name="add-circle-outline" style="color: #6366F1; font-size: 28px;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="--background: #0F172A;">
+  <ion-refresher slot="fixed" (ionRefresh)="carregarMetas(); $event.target.complete()">
+    <ion-refresher-content pullingIcon="chevron-down" refreshingSpinner="circles" style="--color: #6366F1;"></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Formulário nova meta -->
+  <div *ngIf="showForm" class="altrix-card">
+    <div class="altrix-card__header">
+      <div class="altrix-card__icon">
+        <ion-icon name="flag-outline"></ion-icon>
+      </div>
+      <div>
+        <h3>Nova meta</h3>
+        <p>Defina um objetivo claro e mensurável</p>
+      </div>
+    </div>
+
+    <div class="altrix-field">
+      <ion-label>Título *</ion-label>
+      <ion-input [(ngModel)]="novoTitulo" placeholder="Ex: Correr 50km no mês" class="altrix-input"></ion-input>
+    </div>
+
+    <div class="altrix-field">
+      <ion-label>Descrição</ion-label>
+      <ion-input [(ngModel)]="novaDescricao" placeholder="Opcional" class="altrix-input"></ion-input>
+    </div>
+
+    <div class="altrix-field-row">
+      <div class="altrix-field" style="flex: 1.2;">
+        <ion-label>Valor alvo *</ion-label>
+        <ion-input type="number" [(ngModel)]="novoValorAlvo" placeholder="0" class="altrix-input"></ion-input>
+      </div>
+      <div class="altrix-field" style="flex: 1;">
+        <ion-label>Unidade</ion-label>
+        <ion-select [(ngModel)]="novaUnidade" interface="popover" class="altrix-select">
+          <ion-select-option value="km">km</ion-select-option>
+          <ion-select-option value="min">min</ion-select-option>
+          <ion-select-option value="treinos">treinos</ion-select-option>
+          <ion-select-option value="kg">kg</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+
+    <div class="altrix-card__actions">
+      <ion-button expand="block" fill="clear" (click)="showForm = false" class="altrix-btn-secondary">Cancelar</ion-button>
+      <ion-button expand="block" (click)="salvarNovaMeta()" class="altrix-btn-primary">Criar meta</ion-button>
+    </div>
+  </div>
+
+  <!-- Lista de metas -->
+  <div *ngIf="metas.length > 0" class="altrix-list">
+    <ion-item-sliding *ngFor="let meta of metas" class="altrix-meta-sliding">
+      <ion-item (click)="abrirModalProgresso(meta)" class="altrix-meta-item" lines="none" [class.altrix-meta-item--done]="meta.concluida" button detail="false">
+        <div class="altrix-meta-card">
+          <div class="altrix-meta-card__top">
+            <div class="altrix-meta-card__icon" [class.altrix-meta-card__icon--done]="meta.concluida">
+              <ion-icon [name]="meta.concluida ? 'checkmark-circle' : unidadeIcone(meta.unidade)"></ion-icon>
+            </div>
+            <div class="altrix-meta-card__info">
+              <h2>{{ meta.titulo }}</h2>
+              <p *ngIf="meta.descricao">{{ meta.descricao }}</p>
+            </div>
+            <span class="altrix-meta-card__pct">{{ porcentagem(meta) }}%</span>
+          </div>
+
+          <div class="altrix-progress">
+            <div class="altrix-progress__bar"
+                 role="progressbar"
+                 [attr.aria-valuenow]="porcentagem(meta)"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 [style.width]="porcentagem(meta) + '%'"
+                 [class.altrix-progress__bar--done]="meta.concluida">
+            </div>
+          </div>
+
+          <div class="altrix-meta-card__footer">
+            <span class="altrix-pill" [class.altrix-pill--done]="meta.concluida">
+              {{ meta.concluida ? '✓ Concluída' : 'Em andamento' }}
+            </span>
+            <span class="altrix-meta-card__value">{{ meta.valor_atual || 0 }} <small>/ {{ meta.valor_alvo }} {{ meta.unidade }}</small></span>
+          </div>
+        </div>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="confirmarDelete(meta)" aria-label="Excluir meta {{ meta.titulo }}">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="metas.length === 0 && !showForm" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 60vh; text-align: center; padding: 24px;">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="38" stroke="#334155" stroke-width="4"/>
+      <circle cx="40" cy="40" r="26" stroke="#6366F1" stroke-width="3" stroke-dasharray="6 4"/>
+      <circle cx="40" cy="40" r="10" fill="#6366F1" opacity="0.7"/>
+    </svg>
+    <h3 style="color: #F1F5F9; margin-top: 20px; font-weight: 700;">Nenhuma meta ainda</h3>
+    <p style="color: #94A3B8; font-size: 14px; margin-bottom: 24px;">Defina sua primeira meta e acompanhe seu progresso</p>
+    <ion-button (click)="showForm = true" style="--background: linear-gradient(135deg, #6366F1, #A855F7); --border-radius: 26px;">
+      + Criar minha primeira meta
+    </ion-button>
+  </div>
+</ion-content>

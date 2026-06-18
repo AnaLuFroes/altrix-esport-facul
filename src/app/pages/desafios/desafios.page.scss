@@ -1,0 +1,52 @@
+.desafio-card {
+  background: #1E293B;
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: border-color 0.15s ease;
+}
+
+.desafio-card--done {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.desafio-card__top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.desafio-card__ring {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.desafio-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.desafio-card__info h3 {
+  color: #F1F5F9;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.desafio-card__info p {
+  color: #94A3B8;
+  font-size: 13px;
+  margin: 0 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desafio-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}

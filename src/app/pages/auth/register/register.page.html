@@ -1,0 +1,113 @@
+<ion-content [fullscreen]="true">
+  <div class="login-container">
+    
+    <!-- Top Small Logo -->
+    <div class="header-section">
+      <div class="mini-logo" aria-hidden="true">
+        <div class="logo-icon-small"><span>A</span></div>
+        <h2 class="logo-text-small">ALTRIX</h2>
+      </div>
+      <h1 class="welcome-title">Criar Conta</h1>
+      <p class="welcome-subtitle">Comece sua jornada hoje</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-section" novalidate>
+      
+      <!-- Name Input -->
+      <div>
+        <ion-item class="input-item" lines="none">
+          <ion-icon name="person-outline" slot="start" style="color: #6366F1;"></ion-icon>
+          <ion-input type="text" 
+                     formControlName="nome" 
+                     placeholder="Nome completo" 
+                     aria-label="Digite seu nome completo" 
+                     required>
+          </ion-input>
+        </ion-item>
+        <div *ngIf="registerForm.get('nome')?.touched && registerForm.get('nome')?.invalid" class="error-message" role="alert">
+          <span *ngIf="registerForm.get('nome')?.errors?.['required']">Nome é obrigatório.</span>
+          <span *ngIf="registerForm.get('nome')?.errors?.['minlength']">Nome deve ter pelo menos 3 caracteres.</span>
+        </div>
+      </div>
+
+      <!-- Email Input -->
+      <div>
+        <ion-item class="input-item" lines="none">
+          <ion-icon name="mail-outline" slot="start" style="color: #6366F1;"></ion-icon>
+          <ion-input type="email" 
+                     formControlName="email" 
+                     placeholder="E-mail" 
+                     aria-label="Digite seu endereço de e-mail" 
+                     required>
+          </ion-input>
+        </ion-item>
+        <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="error-message" role="alert">
+          <span *ngIf="registerForm.get('email')?.errors?.['required']">E-mail é obrigatório.</span>
+          <span *ngIf="registerForm.get('email')?.errors?.['email']">Digite um e-mail válido.</span>
+        </div>
+      </div>
+
+      <!-- Password Input -->
+      <div>
+        <ion-item class="input-item" lines="none">
+          <ion-icon name="lock-closed-outline" slot="start" style="color: #6366F1;"></ion-icon>
+          <ion-input [type]="showPassword ? 'text' : 'password'" 
+                     formControlName="senha" 
+                     placeholder="Senha" 
+                     aria-label="Digite sua senha" 
+                     required>
+          </ion-input>
+          <ion-button fill="clear" slot="end" (click)="togglePassword()" [ariaLabel]="showPassword ? 'Ocultar senha' : 'Mostrar senha'" style="--color: #94A3B8;">
+            <ion-icon slot="icon-only" [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+        <div *ngIf="registerForm.get('senha')?.touched && registerForm.get('senha')?.invalid" class="error-message" role="alert">
+          <span *ngIf="registerForm.get('senha')?.errors?.['required']">Senha é obrigatória.</span>
+          <span *ngIf="registerForm.get('senha')?.errors?.['minlength']">Senha deve ter pelo menos 6 caracteres.</span>
+        </div>
+      </div>
+
+      <!-- Confirm Password Input -->
+      <div>
+        <ion-item class="input-item" lines="none">
+          <ion-icon name="lock-closed-outline" slot="start" style="color: #6366F1;"></ion-icon>
+          <ion-input [type]="showConfirmPassword ? 'text' : 'password'" 
+                     formControlName="confirmarSenha" 
+                     placeholder="Confirmar Senha" 
+                     aria-label="Confirme sua senha" 
+                     required>
+          </ion-input>
+          <ion-button fill="clear" slot="end" (click)="toggleConfirmPassword()" [ariaLabel]="showConfirmPassword ? 'Ocultar senha de confirmação' : 'Mostrar senha de confirmação'" style="--color: #94A3B8;">
+            <ion-icon slot="icon-only" [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+        <div *ngIf="registerForm.get('confirmarSenha')?.touched && registerForm.get('confirmarSenha')?.invalid" class="error-message" role="alert">
+          <span *ngIf="registerForm.get('confirmarSenha')?.errors?.['required']">Confirmação de senha é obrigatória.</span>
+        </div>
+        <div *ngIf="registerForm.touched && registerForm.errors?.['passwordMismatch']" class="error-message" role="alert">
+          As senhas não coincidem.
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <ion-button expand="block" class="btn-submit" (click)="onSubmit()" [disabled]="carregando" aria-label="Criar minha conta">
+        <ion-spinner *ngIf="carregando" name="crescent" style="margin-right: 8px;"></ion-spinner>
+        {{ carregando ? 'Criando conta...' : 'Cadastrar' }}
+      </ion-button>
+
+    </form>
+
+    <!-- Divider -->
+    <div class="divider" aria-hidden="true">ou</div>
+
+    <!-- Sign In Link -->
+    <div class="signup-link-section">
+      Já tem conta?
+      <button (click)="irParaLogin()" class="signup-link" aria-label="Já tem conta? Faça login">
+        Entrar
+      </button>
+    </div>
+
+  </div>
+</ion-content>
